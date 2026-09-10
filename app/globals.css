@@ -18,6 +18,9 @@
 
 /* ── Paper (default / light) ──────────────────────────────── */
 :root {
+  /* height of the mobile sticky nav bar, minus its bottom border */
+  --nav-h: 2.75rem;
+
   --background: #faf9f7;
   --surface: #f2f0eb;
   --foreground: #16150f;

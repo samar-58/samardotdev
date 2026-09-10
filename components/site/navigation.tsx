@@ -44,10 +44,10 @@ export function Navigation() {
     <>
       {/* Mobile: slim sticky bar */}
       <div className="lg:hidden sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="flex items-center gap-3">
+        <div className="flex h-[var(--nav-h)] items-center gap-3">
           <nav
             aria-label="Sections"
-            className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto py-3"
+            className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto"
           >
             {NAV_ITEMS.map((item) => (
               <a

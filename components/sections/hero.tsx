@@ -31,15 +31,13 @@ export function Hero() {
       </div>
 
       {siteConfig.available && (
-        <div className="reveal mt-6" style={{ animationDelay: "80ms" }}>
-          <span className="inline-flex items-center gap-2 font-mono text-[11px] text-muted-foreground border border-border rounded-full px-3 py-1.5">
-            <span className="relative flex w-1.5 h-1.5">
-              <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
-              <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-emerald-600" />
-            </span>
-            {siteConfig.availableLabel}
-          </span>
-        </div>
+        <p
+          className="reveal mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground"
+          style={{ animationDelay: "80ms" }}
+        >
+          <span aria-hidden className="h-px w-6 shrink-0 bg-accent" />
+          {siteConfig.availableLabel}
+        </p>
       )}
 
       <div

@@ -34,11 +34,12 @@ export const metadata: Metadata = {
   keywords: [
     "full stack developer",
     "TypeScript",
+    "Python",
     "Rust",
     "Solidity",
+    "Solana",
     "Next.js",
     "React Native",
-    "Solana",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
