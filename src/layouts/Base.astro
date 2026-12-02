@@ -22,12 +22,12 @@ const person = {
   url: site.url,
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.x, site.linkedin],
+  homeLocation: { "@type": "Place", name: site.city },
 };
 
 const nav: { href: string; label: string; icon: IconName }[] = [
   { href: "#top", label: "Home", icon: "home" },
   { href: "#now", label: "Building now", icon: "activity" },
-  { href: "#work", label: "Selected work", icon: "grid" },
   { href: "#more", label: "Projects", icon: "code" },
   { href: "#exp", label: "Experience", icon: "briefcase" },
   { href: "#stack", label: "Stack", icon: "layers" },
@@ -82,7 +82,7 @@ const nav: { href: string; label: string; icon: IconName }[] = [
       <div class="topbar">
         <p class="topbar__time">
           <time id="clock" class="clock">--:--</time> <span>IST</span>
-          <span class="topbar__sub">local time</span>
+          <span class="topbar__sub">{site.city}</span>
         </p>
         <button class="theme" type="button" id="theme" aria-label="Toggle colour theme">
           <span class="theme__sun"><Icon name="sun" size={17} /></span>

@@ -1,15 +1,10 @@
-import type { ImageMetadata } from "astro";
-
 import avatar from "../../assets/samar_pfp.jpeg";
-import scoutImg from "../../assets/scout.png";
-import crowdmintImg from "../../assets/crowdmint.png";
-import aryventoryImg from "../../assets/aryventory.png";
-import vestingImg from "../../assets/vesting.png";
 
 export const site = {
   name: "Samar Sayed",
   short: "samar",
   role: "software engineer",
+  city: "Mumbai, India",
   url: "https://samardev.xyz",
   description:
     "Samar is a software engineer building across systems, AI and blockchain, mostly in Rust, TypeScript and Python.",
@@ -25,7 +20,8 @@ export const site = {
 
 export const bio = [
   "i'm samar, and i like building software across the whole stack: web, mobile, blockchain and AI.",
-  "lately i've been spending most of my time lower down, on runtimes, sync engines and the databases underneath them. i work mostly in Rust, TypeScript and Python, and i care about the small details that make software feel right.",
+  "i work mostly in Rust, TypeScript and Python, and i care about the small details that make software feel right.",
+  "when i'm not building, there's usually music playing.",
   "if you're building something meaningful, i'd love to help.",
 ];
 
@@ -36,6 +32,16 @@ export const links: Link[] = [
   { label: "x", href: site.x },
   { label: "linkedin", href: site.linkedin },
   { label: "email", href: `mailto:${site.email}` },
+];
+
+/** The short version of how i got here, oldest first. */
+export type Step = { when: string; what: string; now?: boolean };
+
+export const path: Step[] = [
+  { when: "2025", what: "started by shipping products: freelance apps on upwork, then a school ERP and inventory software at arysoft." },
+  { when: "2025–26", what: "went on-chain. wrote AMMs, a concentrated-liquidity market maker, escrow and access control on solana." },
+  { when: "2026", what: "built agents, and the guardrails around them: a research agent, an MCP firewall, a memory layer for macOS." },
+  { when: "now", what: "going lower: runtimes, sync engines and the databases underneath them.", now: true },
 ];
 
 /** What i'm building right now. Private repositories, so no links. */
@@ -64,55 +70,7 @@ export const now: Now[] = [
   },
 ];
 
-/** Projects with a screenshot. */
-export type Featured = {
-  title: string;
-  what: string;
-  tech: string[];
-  year: string;
-  image: ImageMetadata;
-  live?: string;
-  github?: string;
-};
-
-export const featured: Featured[] = [
-  {
-    title: "Scout",
-    what: "stress-tests a startup idea with seven research agents.",
-    tech: ["Next.js", "FastAPI", "LangGraph", "Inngest", "PostgreSQL"],
-    year: "2026",
-    image: scoutImg,
-    live: "https://scout.samardev.xyz",
-    github: "https://github.com/samar-58/scout",
-  },
-  {
-    title: "Crowdmint",
-    what: "data labelling where workers get paid in SOL.",
-    tech: ["Next.js", "Prisma", "PostgreSQL", "Solana", "AWS"],
-    year: "2026",
-    image: crowdmintImg,
-    live: "https://crowdmint.samardev.xyz",
-    github: "https://github.com/samar-58/crowdmint",
-  },
-  {
-    title: "Aryventory",
-    what: "GST billing and inventory for mobile stores.",
-    tech: ["React Native", "Node.js", "PostgreSQL"],
-    year: "2025",
-    image: aryventoryImg,
-    live: "https://aryventory.com",
-  },
-  {
-    title: "Token Vesting",
-    what: "token vesting schedules on Solana.",
-    tech: ["Anchor", "Solana", "TypeScript"],
-    year: "2026",
-    image: vestingImg,
-    github: "https://github.com/samar-58/token-vesting",
-  },
-];
-
-/** Everything else, newest first within each group. */
+/** Projects, newest first within each group. */
 export type Project = { title: string; what: string; tech: string; href: string };
 export type Group = { name: string; items: Project[] };
 

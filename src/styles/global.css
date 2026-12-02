@@ -27,7 +27,7 @@
   --line-2: light-dark(#d4d4d0, #2e2e33);
   --grid: light-dark(rgb(0 0 0 / 0.055), rgb(255 255 255 / 0.07));
   --rail: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
-  --accent: light-dark(#4f5bd5, #8f9bff);
+  --accent: light-dark(#d4520f, #ff8a3d);
   --live: light-dark(#16a34a, #22c55e);
   --dock: light-dark(rgb(251 251 250 / 0.78), rgb(14 14 17 / 0.72));
   --shadow: light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5));
