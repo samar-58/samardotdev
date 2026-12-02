@@ -1,7 +1,7 @@
 import avatar from "../../assets/samar_pfp.jpeg";
 
 export const site = {
-  name: "Samar Sayed",
+  name: "Samar Sayyad",
   short: "samar",
   role: "software engineer",
   city: "Mumbai, India",
