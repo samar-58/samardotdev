@@ -20,7 +20,7 @@ export const site = {
 export const bio = [
   "i'm samar, and i like building software across the whole stack: web, mobile, blockchain and AI.",
   "i work mostly in Rust, TypeScript and Python, and i care about the small details that make software feel right.",
-  "when i'm not building, there's usually music playing.",
+  "there's usually music playing while i build.",
 ];
 
 export type Link = { label: string; href: string };
