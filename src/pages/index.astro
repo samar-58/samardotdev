@@ -642,6 +642,38 @@ const buttons = [
   .graph span {
     aspect-ratio: 1;
     border-radius: 2px;
+    transition: transform 0.15s var(--ease);
+  }
+  .graph span[title]:hover {
+    transform: scale(1.4);
+    outline: 1px solid var(--ink-3);
+    outline-offset: 1px;
+  }
+  /* the year paints in, oldest week first, as the graph scrolls into view */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .graph {
+        -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 60%);
+        mask-image: linear-gradient(90deg, #000 50%, transparent 60%);
+        -webkit-mask-size: 220% 100%;
+        mask-size: 220% 100%;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        animation: paint linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 45%;
+      }
+      @keyframes paint {
+        from {
+          -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
+        }
+        to {
+          -webkit-mask-position: 0 0;
+          mask-position: 0 0;
+        }
+      }
+    }
   }
   .stats__phone {
     display: none;

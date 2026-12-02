@@ -26,6 +26,7 @@
   --line: light-dark(#e6e6e3, #1d1d21);
   --line-2: light-dark(#d4d4d0, #2e2e33);
   --grid: light-dark(rgb(0 0 0 / 0.055), rgb(255 255 255 / 0.07));
+  --grid-hi: color-mix(in srgb, var(--accent) 55%, transparent);
   --rail: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
   --accent: light-dark(#d4520f, #ff8a3d);
   --live: light-dark(#16a34a, #22c55e);
@@ -72,7 +73,9 @@ html {
   }
 }
 body {
+  position: relative;
   min-height: 100svh;
+  overflow-x: clip;
   background-color: var(--bg);
   /* the drafting grid */
   background-image:
@@ -88,9 +91,33 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  transition:
-    background-color 0.3s var(--ease),
-    color 0.3s var(--ease);
+}
+
+/* the grid lights up around the cursor (set up in Base.astro, fine pointers only) */
+.spot {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-hi) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hi) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: calc(50% + var(--cell) / 2) calc(var(--sy, 0px) * -1);
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+  mask-image: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), #000, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.spot.on {
+  opacity: 1;
+}
+
+/* theme switch: the new theme grows out of the toggle as a circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 img,
 svg {
@@ -265,6 +292,23 @@ a {
   right: calc(var(--pad) * -1);
   height: 1px;
   background: var(--rail);
+}
+/* drafting crosshairs where the hairline meets each rail */
+.section::after {
+  --c: var(--ink-3);
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: calc(var(--pad) * -1 - 4px);
+  right: calc(var(--pad) * -1 - 4px);
+  height: 9px;
+  opacity: 0.75;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) left 0 top 4px / 9px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left 4px top 0 / 1px 9px no-repeat,
+    linear-gradient(var(--c), var(--c)) right 0 top 4px / 9px 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right 4px top 0 / 1px 9px no-repeat;
 }
 .label {
   display: flex;

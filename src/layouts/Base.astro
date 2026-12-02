@@ -77,11 +77,12 @@ const nav: { href: string; label: string; icon: IconName }[] = [
   </head>
   <body id="top">
     <a class="skip" href="#main">skip to content</a>
+    <div class="spot" aria-hidden="true"></div>
 
     <div class="page">
       <div class="topbar">
         <p class="topbar__time">
-          <time id="clock" class="clock">--:--</time> <span>IST</span>
+          <time id="clock" class="clock"><span>--</span><span class="colon">:</span><span>--</span></time> <span>IST</span>
           <span class="topbar__sub">{site.city}</span>
         </p>
         <button class="theme" type="button" id="theme" aria-label="Toggle colour theme">
@@ -101,7 +102,7 @@ const nav: { href: string; label: string; icon: IconName }[] = [
           <ul>
             {nav.map((n) => (
               <li>
-                <a href={n.href} aria-label={n.label} data-tip={n.label}>
+                <a href={n.href} aria-label={n.label} data-tip={n.label} aria-current={n.href === "#top" ? "true" : undefined}>
                   <Icon name={n.icon} size={17} />
                 </a>
               </li>
@@ -113,24 +114,93 @@ const nav: { href: string; label: string; icon: IconName }[] = [
 
     <script is:inline>
       (() => {
+        const root = document.documentElement;
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
         // Clock: hours and minutes in IST, refreshed every 20 seconds.
-        const clock = document.getElementById("clock");
+        const [hh, , mm] = document.getElementById("clock").children;
         const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
-        const tick = () => (clock.textContent = fmt.format(new Date()));
+        const tick = () => {
+          const parts = fmt.formatToParts(new Date());
+          hh.textContent = parts.find((p) => p.type === "hour").value;
+          mm.textContent = parts.find((p) => p.type === "minute").value;
+        };
         tick();
         setInterval(tick, 20000);
 
         // Theme toggle: flips whatever is showing now, and remembers it.
-        const root = document.documentElement;
+        // Where view transitions exist, the new theme grows out of the button.
+        const toggle = document.getElementById("theme");
         const dark = matchMedia("(prefers-color-scheme: dark)");
-        document.getElementById("theme").addEventListener("click", () => {
+        toggle.addEventListener("click", () => {
           const current = root.dataset.theme || (dark.matches ? "dark" : "light");
           const next = current === "dark" ? "light" : "dark";
-          root.dataset.theme = next;
-          try {
-            localStorage.setItem("theme", next);
-          } catch {}
+          const apply = () => {
+            root.dataset.theme = next;
+            try {
+              localStorage.setItem("theme", next);
+            } catch {}
+          };
+          if (still || !document.startViewTransition) return apply();
+          const r = toggle.getBoundingClientRect();
+          const x = r.left + r.width / 2;
+          const y = r.top + r.height / 2;
+          const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          document.startViewTransition(apply).ready.then(() => {
+            root.animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+              { duration: 550, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+            );
+          });
         });
+
+        // Grid spotlight: follows a mouse or trackpad, never a finger. It fades
+        // while the page scrolls, and comes back on the next move.
+        const spot = document.querySelector(".spot");
+        if (spot && !still && matchMedia("(pointer: fine)").matches) {
+          let e = null;
+          addEventListener("pointermove", (ev) => {
+            if (!e) requestAnimationFrame(() => {
+              spot.style.setProperty("--mx", `${e.clientX}px`);
+              spot.style.setProperty("--my", `${e.clientY}px`);
+              spot.style.setProperty("--sy", `${scrollY}px`);
+              spot.classList.add("on");
+              e = null;
+            });
+            e = ev;
+          }, { passive: true });
+          addEventListener("scroll", () => spot.classList.remove("on"), { passive: true });
+          root.addEventListener("pointerleave", () => spot.classList.remove("on"));
+        }
+
+        // Dock: marks the section you're reading, and slips away while you scroll down.
+        const dock = document.querySelector(".dock");
+        if (dock) {
+          const links = [...dock.querySelectorAll("a")];
+          const targets = links.map((a) => {
+            const id = a.getAttribute("href").slice(1);
+            return id === "top" ? document.querySelector("main") : document.getElementById(id)?.closest("section");
+          });
+          let lastY = scrollY, queued = false;
+          const update = () => {
+            queued = false;
+            const y = scrollY;
+            const bottom = y + innerHeight >= document.documentElement.scrollHeight - 4;
+            let active = 0;
+            targets.forEach((el, i) => {
+              if (el && el.getBoundingClientRect().top <= innerHeight * 0.35) active = i;
+            });
+            if (bottom) active = links.length - 1;
+            links.forEach((a, i) => (i === active ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+            if (y > lastY + 6 && y > 240) dock.dataset.hidden = "";
+            else if (y < lastY - 6 || y <= 240) delete dock.dataset.hidden;
+            if (Math.abs(y - lastY) > 6) lastY = y;
+          };
+          addEventListener("scroll", () => {
+            if (!queued) (queued = true), requestAnimationFrame(update);
+          }, { passive: true });
+          update();
+        }
       })();
     </script>
   </body>
@@ -161,6 +231,19 @@ const nav: { href: string; label: string; icon: IconName }[] = [
     letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--ink-3);
+  }
+  .colon {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .colon {
+      animation: blink 2s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% {
+        opacity: 0.2;
+      }
+    }
   }
   .theme {
     display: grid;
@@ -221,6 +304,14 @@ const nav: { href: string; label: string; icon: IconName }[] = [
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     backdrop-filter: blur(14px) saturate(1.4);
     box-shadow: 0 10px 30px -12px var(--shadow);
+    transition:
+      transform 0.45s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+  .dock[data-hidden]:not(:focus-within) {
+    opacity: 0;
+    transform: translate(-50%, calc(100% + 1.5rem));
+    pointer-events: none;
   }
   .dock ul {
     display: flex;
@@ -246,6 +337,26 @@ const nav: { href: string; label: string; icon: IconName }[] = [
   }
   .dock a:active {
     transform: none;
+  }
+  .dock a[aria-current] {
+    color: var(--ink);
+    background: var(--surface);
+  }
+  /* a small accent dot under the section you're in */
+  .dock a::before {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.3s var(--ease);
+  }
+  .dock a[aria-current]::before {
+    transform: translateX(-50%) scale(1);
   }
   /* label above the icon on hover */
   .dock a::after {
