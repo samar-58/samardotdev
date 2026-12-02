@@ -97,7 +97,6 @@ export const groups: Group[] = [
       { title: "GoSchoolify", what: "a school ERP: attendance, scheduling, communication and roles", tech: "React Native · Node.js", href: "https://goschoolify.com" },
       { title: "MealMeal", what: "AI-assisted meal tracking, built for a client", tech: "React Native · Expo", href: "https://mealmeal.food" },
       { title: "HSL", what: "discovery and booking for a hair-systems laboratory", tech: "Next.js", href: "https://hsl.ma" },
-      { title: "Tuto", what: "live classes for tutors, with high-quality recordings", tech: "WebRTC", href: "https://github.com/samar-58/tuto" },
     ],
   },
 ];
