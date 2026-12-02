@@ -14,7 +14,6 @@ export const site = {
   x: "https://x.com/samardotdev",
   xHandle: "@samardotdev",
   linkedin: "https://www.linkedin.com/in/samar-sayyad-2641722bb/",
-  available: true,
   avatar,
 } as const;
 

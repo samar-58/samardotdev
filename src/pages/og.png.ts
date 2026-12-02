@@ -24,17 +24,7 @@ export const GET: APIRoute = async () => {
   const tree = h(
     "div",
     { style: { width: 1200, height: 630, boxSizing: "border-box", padding: "88px 96px", background: "#0a0a0a", flexDirection: "column", fontFamily: "Geist", color: "#ededed" } },
-    h(
-      "div",
-      { style: { alignItems: "center", justifyContent: "space-between", width: 1008 } },
-      h("img", { src: avatar, width: 120, height: 120, style: { borderRadius: 999, objectFit: "cover" } }),
-      h(
-        "div",
-        { style: { alignItems: "center", gap: 14, padding: "10px 22px", borderRadius: 999, background: "#161616", color: "#a1a1a1", border: "1px solid #262626", fontSize: 26 } },
-        h("div", { style: { width: 12, height: 12, borderRadius: 99, background: "#22c55e" } }),
-        "available for work",
-      ),
-    ),
+    h("img", { src: avatar, width: 120, height: 120, style: { borderRadius: 999, objectFit: "cover" } }),
     h("div", { style: { marginTop: 64, fontWeight: 500, fontSize: 96, lineHeight: 1, letterSpacing: "-0.04em" } }, site.name),
     h("div", { style: { marginTop: 22, fontSize: 34, color: "#a1a1a1" } }, `${site.role} · systems, ai and blockchain`),
     h("div", { style: { marginTop: "auto", fontSize: 26, color: "#7c7c7c" } }, "samardev.xyz"),
