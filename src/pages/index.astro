@@ -9,6 +9,7 @@ const activity = await getContributions(site.githubUser);
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const year = new Date().getFullYear();
+const RECENT = 26; // weeks shown on narrow screens
 
 const buttons = [
   { label: "github", href: site.github, icon: "github" as const },
@@ -189,29 +190,30 @@ const buttons = [
         <h2 id="activity" class="label">
           github <span class="mono">{activity.total.toLocaleString("en-US")} contributions</span>
         </h2>
-        <div class="graph" dir="rtl" tabindex="0" role="group" aria-label="Contribution graph. Scroll sideways for earlier weeks.">
-          <div
-            class="graph__cells"
-            dir="ltr"
-            style={`--weeks:${activity.weeks.length}`}
-            role="img"
-            aria-label={`${activity.total} contributions in the last year`}
-          >
-            {activity.weeks.flatMap((week) =>
-              week.map((day) =>
-                day ? (
-                  <span
-                    style={`background:var(--g${day.level})`}
-                    title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${fmt(day.date)}`}
-                  />
-                ) : (
-                  <span />
-                ),
+        <div
+          class="graph"
+          style={`--weeks:${activity.weeks.length};--recent:${RECENT}`}
+          role="img"
+          aria-label={`${activity.total} GitHub contributions in the last year`}
+        >
+          {activity.weeks.flatMap((week, w) => {
+            // On phones only the most recent weeks are shown, at full size.
+            const old = w < activity.weeks.length - RECENT;
+            return week.map((day) =>
+              day ? (
+                <span
+                  class:list={{ old }}
+                  style={`background:var(--g${day.level})`}
+                  title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${fmt(day.date)}`}
+                />
+              ) : (
+                <span class:list={{ old }} />
               ),
-            )}
-          </div>
+            );
+          })}
         </div>
         <p class="stats mono faint">
+          <span class="stats__phone">last 6 months</span>
           <span>current streak {activity.currentStreak}d</span>
           <span>longest {activity.longestStreak}d</span>
           {activity.busiestDay && <span>best day {activity.busiestDay.count}</span>}
@@ -629,24 +631,31 @@ const buttons = [
   }
 
   /* activity */
+  /* the whole year always fits the column; nothing scrolls sideways */
   .graph {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .graph::-webkit-scrollbar {
-    display: none;
-  }
-  .graph__cells {
     display: grid;
     grid-auto-flow: column;
-    grid-template-rows: repeat(7, 1fr);
-    grid-template-columns: repeat(var(--weeks), minmax(7px, 1fr));
+    grid-template-rows: repeat(7, auto);
+    grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
     gap: 3px;
-    min-width: 32rem;
   }
-  .graph__cells span {
+  .graph span {
     aspect-ratio: 1;
     border-radius: 2px;
+  }
+  .stats__phone {
+    display: none;
+  }
+  @media (max-width: 36rem) {
+    .graph {
+      grid-template-columns: repeat(var(--recent), minmax(0, 1fr));
+    }
+    .graph .old {
+      display: none;
+    }
+    .stats__phone {
+      display: inline;
+    }
   }
   .stats {
     display: flex;
