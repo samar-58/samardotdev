@@ -1,0 +1,235 @@
+/* samardev.xyz: one column, warm paper, a sans for reading, a serif for names. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f7f6f2;
+  --bg-2: #efede7;
+  --ink: #1b1a17;
+  --ink-2: #57534c;
+  --ink-3: #78736a;
+  --rule: #e3e0d8;
+  --rule-2: #cdc9bf;
+  --accent: #2d7a4c;
+  --accent-soft: rgb(45 122 76 / 0.12);
+
+  --g0: #e8e6df;
+  --g1: #c4dfc9;
+  --g2: #8cc49c;
+  --g3: #4f9e69;
+  --g4: #2d7a4c;
+
+  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --col: 40rem;
+  --pad: clamp(1.25rem, 5vw, 2rem);
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11110f;
+    --bg-2: #1a1a17;
+    --ink: #ecebe6;
+    --ink-2: #aaa69e;
+    --ink-3: #85817a;
+    --rule: #25241f;
+    --rule-2: #3a3832;
+    --accent: #6bc98f;
+    --accent-soft: rgb(107 201 143 / 0.12);
+
+    --g0: #1f1e1b;
+    --g1: #1f3d2a;
+    --g2: #2b6141;
+    --g3: #3f9361;
+    --g4: #6bc98f;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 0.25em;
+  transition:
+    color 0.2s var(--ease),
+    text-decoration-color 0.2s var(--ease);
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+
+.page {
+  width: 100%;
+  max-width: calc(var(--col) + var(--pad) * 2);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 11vw, 7.5rem) var(--pad) 3rem;
+}
+
+/* shared bits */
+.mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--ink-2);
+}
+.faint {
+  color: var(--ink-3);
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section {
+  margin-top: clamp(4.5rem, 10vw, 6.5rem);
+}
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.section__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.section__meta {
+  color: var(--ink-3);
+}
+
+/* links with a small arrow that nudges on hover */
+.out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  text-decoration: none;
+  color: var(--ink-2);
+}
+.out::after {
+  content: "↗";
+  font-size: 0.85em;
+  color: var(--ink-3);
+  transition:
+    transform 0.25s var(--ease),
+    color 0.2s var(--ease);
+}
+.out:hover {
+  color: var(--ink);
+}
+.out:hover::after {
+  transform: translate(1px, -1px);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: calc(var(--d, 0) * 70ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}

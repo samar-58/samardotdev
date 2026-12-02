@@ -1,0 +1,690 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { site, bio, links, now, featured, groups, experience, stack } from "../data/site";
+import { getContributions } from "../lib/github";
+
+const activity = await getContributions(site.githubUser);
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const days = ["", "mon", "", "wed", "", "fri", ""];
+const year = new Date().getFullYear();
+const ext = (href: string) => (href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener" });
+---
+
+<Base>
+  <!-- intro -->
+  <header class="intro">
+    <div class="intro__top rise" style="--d:0">
+      <Image
+        src={site.avatar}
+        alt="Samar's portrait"
+        width={88}
+        height={88}
+        densities={[1, 2]}
+        loading="eager"
+        fetchpriority="high"
+        class="intro__avatar"
+      />
+      {
+        site.available && (
+          <p class="intro__status">
+            <span class="dot" aria-hidden="true" />
+            available for new work
+          </p>
+        )
+      }
+    </div>
+
+    <h1 class="intro__name rise" style="--d:1">{site.name}</h1>
+    <p class="intro__role rise" style="--d:1">{site.role}</p>
+
+    <div class="intro__bio rise" style="--d:2">
+      {bio.map((line) => <p>{line}</p>)}
+    </div>
+
+    <ul class="intro__links rise" style="--d:3">
+      {
+        links.map((l) => (
+          <li>
+            <a class="out" href={l.href} {...ext(l.href)}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
+
+  <!-- building now -->
+  <section class="section" aria-labelledby="now">
+    <div class="section__head">
+      <h2 id="now" class="section__title">building now</h2>
+      <p class="section__meta mono">private repos</p>
+    </div>
+    <ul class="now">
+      {
+        now.map((p) => (
+          <li class="now__item">
+            <div class="now__head">
+              <h3 class="now__title">{p.title}</h3>
+              <span class="mono faint">{p.tech}</span>
+            </div>
+            <p class="muted">{p.what}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="now__note faint">
+      these are still in progress and the code is private. i'm happy to <a href={`mailto:${site.email}`}>walk you
+      through any of them</a>.
+    </p>
+  </section>
+
+  <!-- selected work -->
+  <section class="section" aria-labelledby="work">
+    <div class="section__head">
+      <h2 id="work" class="section__title">selected work</h2>
+    </div>
+    <ul class="work">
+      {
+        featured.map((p, i) => {
+          const href = p.live ?? p.github!;
+          return (
+            <li class="card">
+              <a class="card__shot" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <Image
+                  src={p.image}
+                  alt=""
+                  widths={[640, 960, 1280]}
+                  sizes="(min-width: 44rem) 40rem, 100vw"
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </a>
+              <div class="card__head">
+                <h3 class="card__title">
+                  <a href={href} target="_blank" rel="noopener">
+                    {p.title}
+                  </a>
+                </h3>
+                <span class="mono faint">{p.year}</span>
+              </div>
+              <p class="muted">{p.what}</p>
+              <div class="card__foot">
+                <p class="mono faint">{p.tech.join(" · ")}</p>
+                <p class="card__links">
+                  {p.live && (
+                    <a class="out" href={p.live} target="_blank" rel="noopener">
+                      visit
+                    </a>
+                  )}
+                  {p.github && (
+                    <a class="out" href={p.github} target="_blank" rel="noopener">
+                      code
+                    </a>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <!-- more -->
+  <section class="section" aria-labelledby="more">
+    <div class="section__head">
+      <h2 id="more" class="section__title">more projects</h2>
+      <a class="out mono" href={site.github} target="_blank" rel="noopener">all on github</a>
+    </div>
+    {
+      groups.map((g) => (
+        <div class="group">
+          <h3 class="group__name mono faint">{g.name}</h3>
+          <ul>
+            {g.items.map((p) => (
+              <li>
+                <a class="row" href={p.href} target="_blank" rel="noopener">
+                  <span class="row__title">{p.title}</span>
+                  <span class="row__what">{p.what}</span>
+                  <span class="row__tech mono">{p.tech}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- experience -->
+  <section class="section" aria-labelledby="exp">
+    <div class="section__head">
+      <h2 id="exp" class="section__title">experience</h2>
+    </div>
+    <ol class="jobs">
+      {
+        experience.map((j) => (
+          <li class="job">
+            <div class="job__head">
+              <h3 class="job__role">
+                {j.role} <span class="faint">at</span> {j.company}
+              </h3>
+              <span class="mono faint">{j.when}</span>
+            </div>
+            <ul class="job__points">
+              {j.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- stack -->
+  <section class="section" aria-labelledby="stack">
+    <div class="section__head">
+      <h2 id="stack" class="section__title">what i work with</h2>
+    </div>
+    <dl class="stack">
+      {
+        stack.map((s) => (
+          <div class="stack__row">
+            <dt class="mono faint">{s.name}</dt>
+            <dd>{s.items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- activity -->
+  {
+    activity && (
+      <section class="section" aria-labelledby="activity">
+        <div class="section__head">
+          <h2 id="activity" class="section__title">on github</h2>
+          <p class="section__meta mono">{activity.total.toLocaleString("en-US")} contributions this year</p>
+        </div>
+        <div
+          class="graph"
+          dir="rtl"
+          tabindex="0"
+          role="group"
+          aria-label="Contribution graph. Scroll sideways for earlier weeks."
+        >
+          <div class="graph__inner" dir="ltr">
+            <div class="graph__days" aria-hidden="true">
+              {days.map((d) => (
+                <span>{d}</span>
+              ))}
+            </div>
+            <div>
+              <div class="graph__months" style={`--weeks:${activity.weeks.length}`} aria-hidden="true">
+                {activity.months.map((m) => (
+                  <span style={`grid-column-start:${m.weekIndex + 1}`}>{m.label.toLowerCase()}</span>
+                ))}
+              </div>
+              <div
+                class="graph__cells"
+                style={`--weeks:${activity.weeks.length}`}
+                role="img"
+                aria-label={`${activity.total} contributions in the last year`}
+              >
+                {activity.weeks.flatMap((week) =>
+                  week.map((day) =>
+                    day ? (
+                      <span
+                        style={`background:var(--g${day.level})`}
+                        title={`${day.count} contribution${day.count === 1 ? "" : "s"} on ${fmt(day.date)}`}
+                      />
+                    ) : (
+                      <span />
+                    ),
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt class="mono faint">current streak</dt>
+            <dd>{activity.currentStreak} days</dd>
+          </div>
+          <div>
+            <dt class="mono faint">longest streak</dt>
+            <dd>{activity.longestStreak} days</dd>
+          </div>
+          {activity.busiestDay && (
+            <div>
+              <dt class="mono faint">busiest day</dt>
+              <dd>
+                {activity.busiestDay.count} <span class="faint">on {fmt(activity.busiestDay.date)}</span>
+              </dd>
+            </div>
+          )}
+        </dl>
+      </section>
+    )
+  }
+
+  <!-- contact -->
+  <section class="section contact" aria-labelledby="contact">
+    <h2 id="contact" class="contact__line">have an idea that keeps you awake? let's talk about it.</h2>
+    <p class="contact__mail">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <ul class="intro__links">
+      {
+        links
+          .filter((l) => l.label !== "email")
+          .map((l) => (
+            <li>
+              <a class="out" href={l.href} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            </li>
+          ))
+      }
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p class="muted">
+      if you made it this far, thank you. i'm still learning, still building, and trying to do honest
+      work that helps real people.
+    </p>
+    <p class="mono faint">© {year} samardotdev</p>
+  </footer>
+</Base>
+
+<style>
+  /* intro */
+  .intro__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .intro__avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .intro__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.65rem;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: ping 2.4s var(--ease) infinite;
+    }
+    @keyframes ping {
+      70%,
+      100% {
+        transform: scale(2.6);
+        opacity: 0;
+      }
+    }
+  }
+  .intro__name {
+    margin-top: 2.25rem;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 2rem + 3.5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .intro__role {
+    margin-top: 0.6rem;
+    color: var(--ink-3);
+    font-size: 1.0625rem;
+  }
+  .intro__bio {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+    font-size: 1.0625rem;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .intro__bio p:first-child {
+    color: var(--ink);
+  }
+  .intro__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.9375rem;
+  }
+
+  /* building now */
+  .now {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .now__item {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+  .now__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+  }
+  .now__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .now__title {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .now__item p {
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+  .now__note {
+    margin-top: 1.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* selected work */
+  .work {
+    display: grid;
+    gap: clamp(3rem, 7vw, 4rem);
+  }
+  .card__shot {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--rule);
+    background: var(--bg-2);
+    aspect-ratio: 16 / 8.4;
+  }
+  .card__shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.6s var(--ease);
+  }
+  .card:hover .card__shot img {
+    transform: scale(1.015);
+  }
+  .card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.3rem;
+  }
+  .card__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .card__title a {
+    text-decoration: none;
+  }
+  .card__title a:hover {
+    color: var(--accent);
+  }
+  .card > p {
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+  .card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .card__links {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  /* more projects */
+  .group + .group {
+    margin-top: 2.25rem;
+  }
+  .group__name {
+    margin-bottom: 0.4rem;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.7rem 0.75rem;
+    margin-inline: -0.75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .row:hover {
+    background: var(--bg-2);
+  }
+  .row__title {
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  .row__what {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .row__tech {
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .row:hover .row__title {
+    color: var(--accent);
+  }
+
+  /* experience */
+  .jobs {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .job__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .job__role {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .job__role .faint {
+    font-weight: 400;
+  }
+  .job__points {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .job__points li {
+    position: relative;
+    padding-left: 1.1rem;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+  .job__points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.8em;
+    width: 0.45rem;
+    height: 1px;
+    background: var(--ink-3);
+  }
+
+  /* stack */
+  .stack__row {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.65rem;
+    border-top: 1px solid var(--rule);
+  }
+  .stack__row:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .stack dd {
+    font-size: 0.9375rem;
+  }
+
+  /* activity */
+  .graph {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
+  }
+  .graph__inner {
+    display: flex;
+    gap: 6px;
+    width: max-content;
+  }
+  .graph__days {
+    display: grid;
+    grid-template-rows: repeat(7, 8px);
+    row-gap: 3px;
+    padding-top: 16px;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 8px;
+    color: var(--ink-3);
+  }
+  .graph__months {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), 8px);
+    column-gap: 3px;
+    height: 16px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--ink-3);
+  }
+  .graph__months span {
+    white-space: nowrap;
+  }
+  .graph__cells {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(7, 8px);
+    grid-template-columns: repeat(var(--weeks), 8px);
+    gap: 3px;
+  }
+  .graph__cells span {
+    border-radius: 2px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 1rem 3rem;
+    margin-top: 1.5rem;
+  }
+  .stats dd {
+    margin-top: 0.15rem;
+    font-size: 0.9375rem;
+  }
+
+  /* contact */
+  .contact {
+    padding-top: clamp(3rem, 7vw, 4.5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .contact__line {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.375rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .contact__mail {
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+  }
+  .contact__mail a {
+    color: var(--accent);
+    text-decoration-color: var(--accent-soft);
+  }
+  .contact__mail a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .foot {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: clamp(4rem, 9vw, 6rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 34rem) {
+    .row {
+      grid-template-columns: 1fr auto;
+      gap: 0.15rem 1rem;
+    }
+    .row__what {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .stack__row {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+    .stats {
+      grid-template-columns: repeat(2, auto);
+    }
+  }
+</style>

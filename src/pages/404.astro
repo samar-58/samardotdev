@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="not found" description="This page doesn't exist.">
+  <p class="mono faint">404</p>
+  <h1 class="nf">this page doesn't exist.</h1>
+  <p class="muted"><a href="/">back home</a></p>
+</Base>
+
+<style>
+  .nf {
+    margin: 0.75rem 0 1.25rem;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+</style>

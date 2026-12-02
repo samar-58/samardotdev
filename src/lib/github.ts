@@ -24,17 +24,16 @@ const ENDPOINT = "https://github-contributions-api.jogruber.de/v4";
 
 /**
  * Fetches the last year of public contributions for a GitHub user.
- * Revalidated hourly so the graph stays fresh without client-side JS.
+ * Fetched once at build time, so the graph ships as static HTML.
  * Returns null on failure so callers can render a graceful fallback.
  */
 export async function getContributions(
   username: string
 ): Promise<ContributionData | null> {
   try {
-    const res = await fetch(
-      `${ENDPOINT}/${encodeURIComponent(username)}?y=last`,
-      { next: { revalidate: 3600 } }
-    );
+    const res = await fetch(`${ENDPOINT}/${encodeURIComponent(username)}?y=last`, {
+      signal: AbortSignal.timeout(8000),
+    });
 
     if (!res.ok) return null;
 
