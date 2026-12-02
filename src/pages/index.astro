@@ -156,6 +156,11 @@ const buttons = [
                 <li>{pt}</li>
               ))}
             </ul>
+            {j.link && (
+              <a class="out job__link" href={j.link.href} target="_blank" rel="noopener">
+                {j.link.label}
+              </a>
+            )}
           </li>
         ))
       }
@@ -605,6 +610,11 @@ const buttons = [
     width: 0.4rem;
     height: 1px;
     background: var(--ink-3);
+  }
+
+  .job__link {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
   }
 
   /* stack */
