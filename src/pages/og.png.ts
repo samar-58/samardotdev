@@ -10,7 +10,7 @@ import { site } from "../data/site";
 const file = (p: string) => readFileSync(join(process.cwd(), p));
 const fonts = [
   { name: "Geist", data: file("src/og/geist-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
-  { name: "Newsreader", data: file("src/og/newsreader-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
+  { name: "Geist", data: file("src/og/geist-latin-500-normal.woff"), weight: 500 as const, style: "normal" as const },
 ];
 const avatar = `data:image/jpeg;base64,${file("assets/samar_pfp.jpeg").toString("base64")}`;
 
@@ -23,21 +23,21 @@ const h = (type: string, props: Record<string, unknown>, ...children: (El | stri
 export const GET: APIRoute = async () => {
   const tree = h(
     "div",
-    { style: { width: 1200, height: 630, boxSizing: "border-box", padding: "88px 96px", background: "#f7f6f2", flexDirection: "column", fontFamily: "Geist", color: "#1b1a17" } },
+    { style: { width: 1200, height: 630, boxSizing: "border-box", padding: "88px 96px", background: "#0a0a0a", flexDirection: "column", fontFamily: "Geist", color: "#ededed" } },
     h(
       "div",
       { style: { alignItems: "center", justifyContent: "space-between", width: 1008 } },
       h("img", { src: avatar, width: 120, height: 120, style: { borderRadius: 999, objectFit: "cover" } }),
       h(
         "div",
-        { style: { alignItems: "center", gap: 14, padding: "10px 22px", borderRadius: 999, background: "rgba(45,122,76,0.12)", color: "#2d7a4c", fontSize: 26 } },
-        h("div", { style: { width: 12, height: 12, borderRadius: 99, background: "#2d7a4c" } }),
-        "available for new work",
+        { style: { alignItems: "center", gap: 14, padding: "10px 22px", borderRadius: 999, background: "#161616", color: "#a1a1a1", border: "1px solid #262626", fontSize: 26 } },
+        h("div", { style: { width: 12, height: 12, borderRadius: 99, background: "#22c55e" } }),
+        "available for work",
       ),
     ),
-    h("div", { style: { marginTop: 64, fontFamily: "Newsreader", fontSize: 112, lineHeight: 1, letterSpacing: "-0.03em" } }, site.name),
-    h("div", { style: { marginTop: 22, fontSize: 34, color: "#78736a" } }, `${site.role} · systems, ai and blockchain`),
-    h("div", { style: { marginTop: "auto", fontSize: 26, color: "#57534c" } }, "samardev.xyz"),
+    h("div", { style: { marginTop: 64, fontWeight: 500, fontSize: 96, lineHeight: 1, letterSpacing: "-0.04em" } }, site.name),
+    h("div", { style: { marginTop: 22, fontSize: 34, color: "#a1a1a1" } }, `${site.role} · systems, ai and blockchain`),
+    h("div", { style: { marginTop: "auto", fontSize: 26, color: "#7c7c7c" } }, "samardev.xyz"),
   );
   const svg = await satori(tree as unknown as Parameters<typeof satori>[0], { width: 1200, height: 630, fonts });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();

@@ -1,8 +1,7 @@
 """Subset the site's typefaces into public/fonts.
 
-Geist (text) and Geist Mono (labels) keep a narrow variable weight range.
-Newsreader is only used for display lines, so it is pinned to one weight but
-keeps its optical-size axis. Run with a Python that has fonttools + brotli:
+Geist (text) keeps a narrow variable weight range; Geist Mono is used for
+small metadata. Run with a Python that has fonttools + brotli:
 
     python3 scripts/fonts.py
 """
@@ -46,10 +45,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 save(instantiateVariableFont(TTFont(NM / "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"), {"wght": (400, 600)}), "geist.woff2")
 # Geist Mono's gvar table trips the instancer; the subset alone is small enough.
 save(TTFont(NM / "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2"), "geist-mono.woff2")
-save(instantiateVariableFont(TTFont(NM / "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2"), {"wght": 400}), "newsreader.woff2")
 
 # satori (the OG image renderer) reads woff, not woff2.
 OG = ROOT / "src" / "og"
 OG.mkdir(parents=True, exist_ok=True)
-for pkg, name in [("@fontsource/geist", "geist-latin-400-normal.woff"), ("@fontsource/newsreader", "newsreader-latin-400-normal.woff")]:
+for pkg, name in [("@fontsource/geist", "geist-latin-400-normal.woff"), ("@fontsource/geist", "geist-latin-500-normal.woff")]:
     (OG / name).write_bytes((NM / pkg / "files" / name).read_bytes())

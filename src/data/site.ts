@@ -78,7 +78,7 @@ export type Featured = {
 export const featured: Featured[] = [
   {
     title: "Scout",
-    what: "stress-tests a startup idea. seven specialist agents work over live web research, and anything that changes your thesis needs your confirmation first.",
+    what: "stress-tests a startup idea with seven research agents.",
     tech: ["Next.js", "FastAPI", "LangGraph", "Inngest", "PostgreSQL"],
     year: "2026",
     image: scoutImg,
@@ -87,7 +87,7 @@ export const featured: Featured[] = [
   },
   {
     title: "Crowdmint",
-    what: "a data-labelling platform where workers earn SOL. payouts are queued per worker, signed through AWS KMS and reconciled against the chain.",
+    what: "data labelling where workers get paid in SOL.",
     tech: ["Next.js", "Prisma", "PostgreSQL", "Solana", "AWS"],
     year: "2026",
     image: crowdmintImg,
@@ -96,7 +96,7 @@ export const featured: Featured[] = [
   },
   {
     title: "Aryventory",
-    what: "GST billing and inventory for mobile-store businesses: products, customers, billing and day-to-day operations. built at Arysoft.",
+    what: "GST billing and inventory for mobile stores.",
     tech: ["React Native", "Node.js", "PostgreSQL"],
     year: "2025",
     image: aryventoryImg,
@@ -104,7 +104,7 @@ export const featured: Featured[] = [
   },
   {
     title: "Token Vesting",
-    what: "a Solana dApp for creating and managing token vesting schedules, with cliff and linear release.",
+    what: "token vesting schedules on Solana.",
     tech: ["Anchor", "Solana", "TypeScript"],
     year: "2026",
     image: vestingImg,
