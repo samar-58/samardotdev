@@ -62,7 +62,11 @@
 * {
   margin: 0;
 }
+/* Both clip sideways. With html set, body's clip stays on body instead of
+   moving to the viewport, so the section crosshairs (which sit 4px outside
+   the rails) are cut at the screen edge rather than widening the page. */
 html {
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 1.5rem;

@@ -83,14 +83,11 @@ export const groups: Group[] = [
   {
     name: "web3",
     items: [
-      { title: "SolGuard", what: "on-chain role-based access control for Solana programs", tech: "Anchor", href: "https://solguard.samardev.xyz" },
+      { title: "SolGuard", what: "on-chain role-based access control for Solana programs", tech: "Anchor", href: "https://github.com/samar-58/solguard" },
       { title: "CLOB", what: "a limit order book with price-time priority matching", tech: "Rust · Axum", href: "https://github.com/samar-58/clob" },
       { title: "CLMM", what: "a Uniswap V3 style concentrated liquidity market maker", tech: "Anchor", href: "https://github.com/samar-58/clmm" },
-      { title: "AMM", what: "a Uniswap V2 style constant-product market maker", tech: "Anchor", href: "https://github.com/samar-58/amm" },
-      { title: "Vesting Factory", what: "a contract factory for token vesting schedules", tech: "Solidity", href: "https://github.com/samar-58/VestingFactory" },
-      { title: "Player Vault", what: "a vault contract for player-owned on-chain assets", tech: "Solidity", href: "https://github.com/samar-58/PlayerVault" },
-      { title: "Sol Swap", what: "escrow-based token swaps on Solana", tech: "Anchor", href: "https://github.com/samar-58/sol-swap" },
-      { title: "Stake ETH", what: "an Ethereum staking contract", tech: "Solidity", href: "https://github.com/samar-58/stake-eth" },
+      { title: "Vesting Factory", what: "token vesting with minimal clones, an upgradeable factory and Merkle claims", tech: "Solidity", href: "https://github.com/samar-58/VestingFactory" },
+      { title: "Player Vault", what: "upgradeable per-player game vaults on beacon proxies, live on Sepolia", tech: "Solidity", href: "https://github.com/samar-58/PlayerVault" },
     ],
   },
   {
@@ -100,7 +97,6 @@ export const groups: Group[] = [
       { title: "GoSchoolify", what: "a school ERP: attendance, scheduling, communication and roles", tech: "React Native · Node.js", href: "https://goschoolify.com" },
       { title: "MealMeal", what: "AI-assisted meal tracking, built for a client", tech: "React Native · Expo", href: "https://mealmeal.food" },
       { title: "HSL", what: "discovery and booking for a hair-systems laboratory", tech: "Next.js", href: "https://hsl.ma" },
-      { title: "Tuto", what: "live classes for tutors, with high-quality recordings", tech: "WebRTC", href: "https://github.com/samar-58/tuto" },
     ],
   },
 ];
