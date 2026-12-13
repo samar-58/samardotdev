@@ -6,6 +6,7 @@ My personal site. A single static page built with [Astro](https://astro.build): 
 bun install
 bun run dev      # http://localhost:4321
 bun run build    # type-check, then build to dist/
+bun run preview  # serve the built site locally
 ```
 
 - **Content** lives in `src/data/site.ts`: bio, projects, experience and stack.
